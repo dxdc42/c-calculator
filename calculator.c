@@ -1,14 +1,17 @@
+/* Name:    Calculator
+ * Purpose: Calculate with simple arithmetic
+ * Author:  dxdc42
+ */
 #include <windows.h>
-#include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
-#include <math.h>
 #include "resource.h"
 
-const char g_szClassName[] = "myWindowClass";
+const char g_szClassName[] = "Calculator";
 static HBITMAP g_bg = NULL;
 static int g_bgW = 0;
 static int g_bgH = 0;
+
 
 LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
 {
@@ -24,6 +27,7 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
             char display[64];
             char result[64];
 
+
             GetWindowText(GetDlgItem(hwnd, 108), display, 64);
 
             if (id >= 200 && id <= 209) {
@@ -31,16 +35,20 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
                 if (evaluated) {
                     display[0] = '\0';
                     evaluated = 0;
+
                 }
                 digit[0] = (char)('0' + (id - 200));
                 digit[1] = '\0';
                 if (strlen(display) < 14) {
                     strcat(display, digit);
                 }
+
                 SetWindowText(GetDlgItem(hwnd, 108), display);
             }
 
-            else if (id >= 101 && id <= 104) {
+            else if (id >= 101 && id <= 104) 
+            {
+
                 num1 = atof(display);
                 if (id == 101) operation = '+';
                 if (id == 102) operation = '-';
@@ -48,6 +56,7 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
                 if (id == 104) operation = '/';
                 SetWindowText(GetDlgItem(hwnd, 108), "");
                 evaluated = 0;
+
             }
 
             else if (id == 106) {
@@ -55,15 +64,18 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
                 double value = 0;
                 int hasError = 0;
 
+
                 if (operation != 0) {
                     switch (operation) {
                         case '+': value = num1 + num2; break;
                         case '-': value = num1 - num2; break;
                         case '*': value = num1 * num2; break;
                         case '/':
-                            if (num2 == 0) {
+                            if (num2 == 0) 
+                            {
                                 hasError = 1;
-                            } else {
+                            } else 
+                            {
                                 value = num1 / num2;
                             }
                             break;
@@ -152,7 +164,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
     }
 
     hwnd = CreateWindowEx(
-        WS_EX_CLIENTEDGE, g_szClassName, "Calculator program",
+        WS_EX_CLIENTEDGE, g_szClassName, "Calculator xyzhfhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
         WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX,
         CW_USEDEFAULT, CW_USEDEFAULT, 260, 330,
         NULL, NULL, hInstance, NULL);
