@@ -1,0 +1,2 @@
+#include "resource.h"
+IDB_BACKGROUND BITMAP "image.bmp"

@@ -1,8 +1,14 @@
-#include <windows.h> //window manager
-#include <stdlib.h>  //sprintf function
+#include <windows.h>
+#include <stdlib.h>
 #include <stdio.h>
+#include <string.h>
+#include <math.h>
+#include "resource.h"
 
-const char g_szClassName[] = "Calculator";
+const char g_szClassName[] = "myWindowClass";
+static HBITMAP g_bg = NULL;
+static int g_bgW = 0;
+static int g_bgH = 0;
 
 LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
 {
@@ -78,11 +84,38 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
         }
         break;
 
+        case WM_ERASEBKGND:
+            return 1;
+
+        case WM_PAINT:
+        {
+            PAINTSTRUCT ps;
+            HDC hdc = BeginPaint(hwnd, &ps);
+
+            if (g_bg) {
+                RECT rc;
+                GetClientRect(hwnd, &rc);
+
+                HDC mem = CreateCompatibleDC(hdc);
+                HBITMAP old = (HBITMAP)SelectObject(mem, g_bg);
+                StretchBlt(hdc, 0, 0, rc.right, rc.bottom, mem, 0, 0, g_bgW, g_bgH, SRCCOPY);
+                SelectObject(mem, old);
+                DeleteDC(mem);
+            }
+
+            EndPaint(hwnd, &ps);
+        }
+        break;
+
         case WM_CLOSE:
             DestroyWindow(hwnd);
         break;
 
         case WM_DESTROY:
+            if (g_bg) {
+                DeleteObject(g_bg);
+                g_bg = NULL;
+            }
             PostQuitMessage(0);
         break;
 
@@ -120,10 +153,20 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
 
     hwnd = CreateWindowEx(
         WS_EX_CLIENTEDGE, g_szClassName, "Calculator program",
-        WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, CW_USEDEFAULT, 260, 330,
+        WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX,
+        CW_USEDEFAULT, CW_USEDEFAULT, 260, 330,
         NULL, NULL, hInstance, NULL);
 
     if(hwnd == NULL) { return 0; }
+
+    g_bg = (HBITMAP)LoadImage(hInstance, MAKEINTRESOURCE(IDB_BACKGROUND),
+        IMAGE_BITMAP, 0, 0, LR_DEFAULTCOLOR);
+    if (g_bg) {
+        BITMAP bm;
+        GetObject(g_bg, sizeof(bm), &bm);
+        g_bgW = bm.bmWidth;
+        g_bgH = bm.bmHeight;
+    }
 
     CreateWindowEx(WS_EX_CLIENTEDGE, "STATIC", "",
         WS_CHILD | WS_VISIBLE | WS_BORDER | SS_RIGHT,
