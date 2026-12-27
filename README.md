@@ -1,4 +1,4 @@
-# Calculator++ — Simple Win32 Calcolator
+# Calculator++ — Simple Win32 Calculator
 
 A lightweight anime themed calculator written in C using the Win32 API.
 
@@ -13,4 +13,4 @@ A lightweight anime themed calculator written in C using the Win32 API.
 
 ```sh
 windres background.rc -o background.o
-gcc calculator.c background.o -o calculator.exe -lgdi32 -mwindows
+gcc calculator.c background.o -o calculator++.exe -lgdi32 -lmsimg32 -mwindows
