@@ -2,12 +2,13 @@
  * Purpose: Calculate with simple arithmetic
  * Author:  dxdc42
  */
+
 #include <windows.h>
 #include <stdio.h>
 #include <string.h>
 #include "resource.h"
 
-const char g_szClassName[] = "Calculator";
+const char g_szClassName[] = "WindowClass";
 static HBITMAP g_bg = NULL;
 static int g_bgW = 0;
 static int g_bgH = 0;
@@ -164,7 +165,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
     }
 
     hwnd = CreateWindowEx(
-        WS_EX_CLIENTEDGE, g_szClassName, "Calculator xyzhfhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+        WS_EX_CLIENTEDGE, g_szClassName, "Calculator++",
         WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX,
         CW_USEDEFAULT, CW_USEDEFAULT, 260, 330,
         NULL, NULL, hInstance, NULL);
@@ -180,69 +181,69 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
         g_bgH = bm.bmHeight;
     }
 
-    CreateWindowEx(WS_EX_CLIENTEDGE, "STATIC", "",
+        CreateWindowEx(WS_EX_CLIENTEDGE, "STATIC", "",
         WS_CHILD | WS_VISIBLE | WS_BORDER | SS_RIGHT,
         25, 15, 190, 30, hwnd, (HMENU)108, hInstance, NULL);
 
     CreateWindowEx(0, "BUTTON", "7",
         WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON,
-        25, 60, 40, 30, hwnd, (HMENU)207, hInstance, NULL);
+        29, 87, 32, 24, hwnd, (HMENU)207, hInstance, NULL);
 
     CreateWindowEx(0, "BUTTON", "8",
         WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON,
-        75, 60, 40, 30, hwnd, (HMENU)208, hInstance, NULL);
+        79, 87, 32, 24, hwnd, (HMENU)208, hInstance, NULL);
 
     CreateWindowEx(0, "BUTTON", "9",
         WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON,
-        125, 60, 40, 30, hwnd, (HMENU)209, hInstance, NULL);
+        129, 87, 32, 24, hwnd, (HMENU)209, hInstance, NULL);
 
     CreateWindowEx(0, "BUTTON", "4",
         WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON,
-        25, 100, 40, 30, hwnd, (HMENU)204, hInstance, NULL);
+        29, 127, 32, 24, hwnd, (HMENU)204, hInstance, NULL);
 
     CreateWindowEx(0, "BUTTON", "5",
         WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON,
-        75, 100, 40, 30, hwnd, (HMENU)205, hInstance, NULL);
+        79, 127, 32, 24, hwnd, (HMENU)205, hInstance, NULL);
 
     CreateWindowEx(0, "BUTTON", "6",
         WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON,
-        125, 100, 40, 30, hwnd, (HMENU)206, hInstance, NULL);
+        129, 127, 32, 24, hwnd, (HMENU)206, hInstance, NULL);
 
     CreateWindowEx(0, "BUTTON", "1",
         WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON,
-        25, 140, 40, 30, hwnd, (HMENU)201, hInstance, NULL);
+        29, 167, 32, 24, hwnd, (HMENU)201, hInstance, NULL);
 
     CreateWindowEx(0, "BUTTON", "2",
         WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON,
-        75, 140, 40, 30, hwnd, (HMENU)202, hInstance, NULL);
+        79, 167, 32, 24, hwnd, (HMENU)202, hInstance, NULL);
 
     CreateWindowEx(0, "BUTTON", "3",
         WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON,
-        125, 140, 40, 30, hwnd, (HMENU)203, hInstance, NULL);
+        129, 167, 32, 24, hwnd, (HMENU)203, hInstance, NULL);
 
     CreateWindowEx(0, "BUTTON", "0",
         WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON,
-        25, 180, 140, 30, hwnd, (HMENU)200, hInstance, NULL);
+        29, 207, 132, 24, hwnd, (HMENU)200, hInstance, NULL);
 
     CreateWindowEx(0, "BUTTON", "+",
         WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON,
-        175, 60, 40, 30, hwnd, (HMENU)101, hInstance, NULL);
+        179, 87, 32, 24, hwnd, (HMENU)101, hInstance, NULL);
 
     CreateWindowEx(0, "BUTTON", "-",
         WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON,
-        175, 100, 40, 30, hwnd, (HMENU)102, hInstance, NULL);
+        179, 127, 32, 24, hwnd, (HMENU)102, hInstance, NULL);
 
     CreateWindowEx(0, "BUTTON", "*",
         WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON,
-        175, 140, 40, 30, hwnd, (HMENU)103, hInstance, NULL);
+        179, 167, 32, 24, hwnd, (HMENU)103, hInstance, NULL);
 
     CreateWindowEx(0, "BUTTON", "/",
         WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON,
-        175, 180, 40, 30, hwnd, (HMENU)104, hInstance, NULL);
+        179, 207, 32, 24, hwnd, (HMENU)104, hInstance, NULL);
 
     CreateWindowEx(0, "BUTTON", "=",
         WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON,
-        25, 220, 190, 30, hwnd, (HMENU)106, hInstance, NULL);
+        29, 247, 182, 24, hwnd, (HMENU)106, hInstance, NULL);
 
     ShowWindow(hwnd, nCmdShow);
     UpdateWindow(hwnd);
@@ -255,3 +256,4 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
 
     return Msg.wParam;
 }
+
